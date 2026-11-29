@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102719">
+<link rel="manifest" href="manifest.webmanifest">
+<title>În Sfârșit Nefumător</title>
+<style>
+:root{color-scheme:dark;--bg:#081a11;--panel:#112b1c;--panel2:#193b25;--green:#73d66b;--lime:#b6ed76;--muted:#b4cbb8;--white:#f5fff5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 15%,#244d2b 0,#102719 42%,#081a11 100%);color:var(--white);font:16px system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:680px;margin:auto;padding:20px 15px 40px}.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.brand{font-size:20px;font-weight:850}.tag{border:1px solid #477c4c;color:var(--lime);border-radius:30px;padding:6px 10px;font-size:11px;font-weight:800;letter-spacing:1px}
+.hero,.panel,.stat{background:linear-gradient(145deg,#173b25,#102719);border:1px solid #315d39;border-radius:22px;box-shadow:0 12px 30px #0003}.hero{padding:18px 16px;text-align:center}.eyebrow{font-size:12px;letter-spacing:2px;color:var(--lime);font-weight:850}.days{font-size:clamp(48px,13vw,68px);font-weight:900;line-height:1.05;margin:8px 0 2px}.sub,.muted{color:var(--muted)}.clock{font-variant-numeric:tabular-nums;font-size:20px;font-weight:750;margin-top:8px}
+.treebox{margin-top:14px;padding:15px 12px 12px;background:linear-gradient(180deg,#244d2b,#173c24 58%,#382b1c);border:1px solid #477b46;border-radius:22px;overflow:hidden}.tree-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}.level{font-size:12px;color:#dcf7c8;background:#315b34;border-radius:20px;padding:6px 10px;white-space:nowrap}
+#tree{width:100%;height:265px;display:block;margin:2px auto 0}.tree-caption{font-size:13px;color:#e0f1d9;text-align:center;margin-top:-3px}
+.progress{height:11px;background:#0b2113;border-radius:20px;overflow:hidden;margin:12px 0 5px}.progress>div{height:100%;width:0;background:linear-gradient(90deg,#65c85c,#c0ef75);border-radius:20px;transition:width .5s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin:13px 0}.stat{padding:14px}.label{font-size:12px;color:var(--muted)}.value{font-size:25px;font-weight:850;margin-top:4px}.unit{font-size:12px;color:var(--muted)}
+.panel{padding:17px;margin-top:13px}.panel h2{font-size:17px;margin:0 0 10px}.caregrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.care{background:#21452a;border:1px solid #477b46;border-radius:16px;padding:13px 10px;color:var(--white);font:inherit;font-weight:800;cursor:pointer}.care span{display:block;font-size:25px;margin-bottom:4px}.care small{display:block;color:#c5ddc8;font-size:11px;font-weight:500;margin-top:4px}.care:disabled{opacity:.55;cursor:default}
+.row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #31543a}.row:last-child{border:0}.row span:first-child{color:var(--muted)}
+.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:13px;color:var(--muted)}input{width:100%;padding:12px;border-radius:11px;border:1px solid #426b49;background:#0b2113;color:white;font:inherit}
+button.primary{border:0;border-radius:12px;background:linear-gradient(90deg,#70c95c,#b3e875);color:#102313;font-weight:850;padding:13px 16px;font:inherit;cursor:pointer;width:100%;margin-top:8px}
+.hint{font-size:12px;color:var(--muted);line-height:1.5}.quote{color:#e0f1d9;line-height:1.55}.footer{text-align:center;color:#8da994;font-size:11px;margin-top:20px}
+@media(min-width:500px){main{padding-top:28px}#tree{height:310px}}
+</style>
+</head>
+<body>
+<main>
+ <div class="top"><div class="brand">🌳 În Sfârșit Nefumător</div><div class="tag">GRĂDINA TA</div></div>
+ <div class="hero">
+  <div class="eyebrow">FIECARE ZI FĂRĂ FUM ÎȚI HRĂNEȘTE VIITORUL</div>
+  <div class="days" id="days">0</div><div class="sub">zile fără țigări</div>
+  <div class="clock" id="clock">00:00:00</div>
+ </div>
+ <section class="treebox">
+  <div class="tree-title"><span>🍎 Mărul tău</span><span class="level" id="level">Nivelul 1 · Sămânță</span></div>
+  <svg id="tree" viewBox="0 0 360 270" role="img" aria-label="Pomul tău de măr în creștere"></svg>
+  <div class="tree-caption" id="treeCaption">Totul începe cu o sămânță. Ai grijă de noul tău început!</div>
+  <div class="progress"><div id="treeProgress"></div></div>
+  <div class="muted" style="font-size:12px;text-align:center" id="nextLevel">Progres către următoarea etapă</div>
+ </section>
+ <div class="stats">
+  <div class="stat"><div class="label">Țigări evitate</div><div class="value" id="cigs">0</div><div class="unit">estimare</div></div>
+  <div class="stat"><div class="label">Bani economisiți</div><div class="value" id="money">—</div><div class="unit">în funcție de prețul pachetului</div></div>
+ </div>
+ <section class="panel">
+  <h2>Îngrijește-ți pomul</h2>
+  <p class="hint">Creșterea pomului este legată de timpul fără fumat. Îngrijirea zilnică adaugă mici detalii în grădină, fără să-ți șteargă progresul dacă lipsești o zi.</p>
+  <div class="caregrid">
+   <button class="care" id="water"><span>💧</span>Udă pomul<small id="waterStatus">O dată pe zi</small></button>
+   <button class="care" id="sun"><span>☀️</span>Oferă lumină<small id="sunStatus">O dată pe zi</small></button>
+  </div>
+  <div class="row"><span>Zile în care ai îngrijit pomul</span><strong id="careDays">0</strong></div>
+  <div class="row"><span>Îngrijiri adunate</span><strong id="carePoints">0</strong></div>
+ </section>
+ <section class="panel">
+  <h2>Progresul tău</h2>
+  <div class="row"><span>Ultima țigară</span><strong id="lastLabel">—</strong></div>
+  <div class="row"><span>Ritm anterior</span><strong id="dailyLabel">20 țigări / zi</strong></div>
+  <div class="row"><span>Pachete evitate</span><strong id="packs">0</strong></div>
+ </section>
+ <section class="panel">
+  <h2>Setările contorului</h2>
+  <div class="field"><label for="lastDate">Data ultimei țigări</label><input id="lastDate" type="date"></div>
+  <div class="field"><label for="lastTime">Ora exactă a ultimei țigări</label><input id="lastTime" type="time" value="00:00"></div>
+  <div class="field"><label for="daily">Câte țigări fumai pe zi?</label><input id="daily" type="number" min="1" max="200" value="20"></div>
+  <div class="field"><label for="price">Prețul unui pachet (lei)</label><input id="price" type="number" min="0" step="0.01" placeholder="Ex.: 25"></div>
+  <div class="field"><label for="size">Țigări într-un pachet</label><input id="size" type="number" min="1" max="100" value="20"></div>
+  <button class="primary" id="save">Salvează setările</button>
+  <p class="hint">Setările și grădina se salvează local pe acest dispozitiv. Dacă schimbi dispozitivul sau ștergi datele browserului, datele locale pot să nu fie transferate.</p>
+ </section>
+ <section class="panel">
+  <h2>Când apare pofta</h2>
+  <p class="quote" id="urge">Amână decizia 5 minute. Respiră lent, bea puțină apă și schimbă locul în care te afli. Pofta vine în valuri și, de obicei, scade.</p>
+  <button class="primary" id="urgeBtn">Am nevoie de încurajare</button>
+ </section>
+ <div class="footer">Aplicație personală • Date stocate pe dispozitiv • Fără cont și fără reclame</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>new Intl.NumberFormat('ro-RO',{maximumFractionDigits:2}).format(n);
+const today=()=>new Date().toISOString().slice(0,10);
+const defaultDate=localStorage.getItem('isn-settings')?today():'2026-11-28';
+const stages=[
+ {days:0,name:'Sămânță',caption:'Totul începe cu o sămânță. Ai grijă de noul tău început!'},
+ {days:1,name:'Vlăstar',caption:'Primul vlăstar apare. Fiecare alegere bună contează.'},
+ {days:3,name:'Puiet',caption:'Rădăcinile prind putere, iar primele frunze se deschid.'},
+ {days:7,name:'Copăcel',caption:'Trunchiul se întărește și coroana începe să se formeze.'},
+ {days:30,name:'Măr în creștere',caption:'Pomul tău are ramuri puternice și o coroană bogată.'},
+ {days:90,name:'Înflorire',caption:'Apar florile. Ai construit deja o schimbare importantă.'},
+ {days:180,name:'Primele mere',caption:'Primele fructe apar pe ramuri. Continuă să-ți îngrijești viitorul!'},
+ {days:365,name:'Pomul vieții',caption:'Un an de perseverență. Pomul tău este înflorit și plin de mere!'}
+];
+function load(){
+ try{const s=JSON.parse(localStorage.getItem('isn-settings')||'{}');$('lastDate').value=s.last?s.last.split('T')[0]:defaultDate;$('lastTime').value=s.last?(s.last.split('T')[1]||'00:00').slice(0,5):'00:00';if(s.daily)$('daily').value=s.daily;if(s.price!==undefined)$('price').value=s.price;if(s.size)$('size').value=s.size}catch(e){$('lastDate').value=defaultDate}
+}
+function settings(){return JSON.parse(localStorage.getItem('isn-settings')||'{}')}
+function save(){const last=$('lastDate').value+'T'+($('lastTime').value||'00:00');const s={...settings(),last,daily:Number($('daily').value)||20,price:$('price').value===''?'':Number($('price').value),size:Number($('size').value)||20};localStorage.setItem('isn-settings',JSON.stringify(s));tick();$('save').textContent='Salvat ✓';setTimeout(()=>$('save').textContent='Salvează setările',1500)}
+function careData(){try{return JSON.parse(localStorage.getItem('isn-tree-care')||'{}')}catch(e){return {}}}
+function careToday(action){const c=careData(),d=today();if(!c[d])c[d]=[];if(c[d].includes(action))return false;c[d].push(action);localStorage.setItem('isn-tree-care',JSON.stringify(c));return true}
+function treeSVG(days,careCount){
+  const stage=stages.reduce((a,s,i)=>days>=s.days?i:a,0);
+  const scale=days<1?0:Math.min(1,0.28+Math.log1p(days)/Math.log(366)*0.72);
+  const leafCount=Math.min(34,Math.max(3,Math.floor(4+days/10)+Math.min(6,careCount)));
+  let out=`<defs>
+    <linearGradient id="bark" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#4b2818"/><stop offset=".35" stop-color="#98603a"/><stop offset=".58" stop-color="#bd8752"/><stop offset="1" stop-color="#57301c"/></linearGradient>
+    <radialGradient id="leafA" cx=".35" cy=".25"><stop stop-color="#c5ec83"/><stop offset=".55" stop-color="#69ad43"/><stop offset="1" stop-color="#286336"/></radialGradient>
+    <radialGradient id="leafB" cx=".35" cy=".2"><stop stop-color="#d5ef91"/><stop offset=".65" stop-color="#79b84b"/><stop offset="1" stop-color="#39733a"/></radialGradient>
+    <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#477d3c"/><stop offset="1" stop-color="#203d24"/></linearGradient>
+    <radialGradient id="apple"><stop stop-color="#ffb16b"/><stop offset=".4" stop-color="#e7472e"/><stop offset="1" stop-color="#a91f22"/></radialGradient>
+    <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  </defs>`;
+  out+=`<ellipse cx="180" cy="244" rx="125" ry="13" fill="#07150c" opacity=".48"/>
+    <path d="M0 235 Q80 220 140 235 T270 233 T360 235 V270 H0Z" fill="url(#grass)"/>
+    <path d="M0 244 Q90 235 180 246 T360 243" fill="none" stroke="#7ea85a" stroke-width="2" opacity=".55"/>
+    <g opacity=".8"><path d="M42 238l-3 -10m3 10l5 -8m-5 8l-9 -5M312 239l-2 -11m2 11l7 -8m-7 8l-8 -5" stroke="#8ebd62" stroke-width="2" fill="none"/></g>`;
+  if(days<1){
+    out+=`<ellipse cx="180" cy="235" rx="16" ry="5" fill="#5a3822"/>
+      <path d="M180 235 Q165 225 176 215 Q183 211 188 221 Q190 230 180 235Z" fill="#a8753e" stroke="#e0b879" stroke-width="1.5"/>
+      <path d="M180 217 Q176 207 182 201" fill="none" stroke="#6b9c42" stroke-width="3" stroke-linecap="round"/>
+      <path d="M181 210 Q190 202 197 207 Q190 216 181 210Z" fill="#8fbd56"/>`;
+  } else {
+    const trunkTop=224-(52+scale*93), trunkWidth=5+scale*11;
+    out+=`<path d="M180 239 C174 205 185 178 180 ${trunkTop} C178 ${trunkTop-9} 181 ${trunkTop-12} 184 ${trunkTop-18}" fill="none" stroke="#482719" stroke-width="${trunkWidth+3}" stroke-linecap="round"/>
+      <path d="M180 239 C175 205 184 178 180 ${trunkTop} C179 ${trunkTop-8} 182 ${trunkTop-12} 184 ${trunkTop-18}" fill="none" stroke="url(#bark)" stroke-width="${trunkWidth}" stroke-linecap="round"/>`;
+    if(days>=3){
+      out+=`<g fill="none" stroke="#744528" stroke-linecap="round">
+      <path d="M180 205 Q151 180 126 151" stroke-width="${3+scale*4}"/>
+      <path d="M181 190 Q212 165 237 135" stroke-width="${3+scale*4}"/>
+      <path d="M178 218 Q145 205 112 185" stroke-width="${2+scale*3}"/>
+      <path d="M183 213 Q220 197 253 176" stroke-width="${2+scale*3}"/>
+      <path d="M165 177 Q156 151 151 130 M202 167 Q207 142 218 119" stroke-width="${2+scale*2}"/></g>`;
+    }
+    const blobs=[
+      [180,78,43,35],[143,94,42,34],[218,92,44,35],[111,126,37,31],[250,124,39,32],
+      [157,57,34,29],[207,55,36,30],[87,151,27,24],[276,151,28,24],[180,122,47,38],
+      [132,145,35,29],[229,145,36,29],[165,28,25,22],[198,25,27,23],[111,100,29,25],
+      [248,99,30,26],[148,115,31,26],[213,116,32,27],[180,153,34,25]
+    ];
+    const visible=Math.max(2,Math.min(blobs.length,Math.floor(2+scale*17)));
+    blobs.slice(0,visible).forEach((b,i)=>{
+      out+=`<ellipse cx="${b[0]}" cy="${b[1]}" rx="${b[2]*(.55+scale*.45)}" ry="${b[3]*(.55+scale*.45)}" fill="${i%3===0?'url(#leafB)':'url(#leafA)'}" stroke="#3d7c3d" stroke-width="1.2"/>`;
+    });
+    const leaves=[[145,82],[167,67],[198,69],[222,91],[119,122],[250,127],[159,132],[207,135],[180,100],[102,151],[267,153],[180,46],[145,48],[220,48],[132,102],[235,108],[180,158],[151,158],[213,157],[96,132],[260,116],[169,24],[200,24],[127,78],[238,78],[180,80],[148,108],[216,108],[111,167],[250,169],[164,176],[199,176],[180,13],[232,136]];
+    leaves.slice(0,leafCount).forEach((p,i)=>{
+      const r=2.3+(i%3)*.8;
+      out+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="${r+1}" ry="${r*1.8}" transform="rotate(${(i%2?38:-38)} ${p[0]} ${p[1]})" fill="${i%2?'#b5df70':'#4e963f'}" opacity=".9"/>`;
+    });
+    if(days>=90){
+      for(let i=0;i<Math.min(18,Math.floor(days/12));i++){
+        const p=leaves[(i*3+2)%leaves.length];
+        out+=`<g transform="translate(${p[0]} ${p[1]})" stroke="#f8dce7" stroke-width=".7">
+          <circle cx="0" cy="-3" r="3.1" fill="#fff5f5"/><circle cx="3" cy="0" r="3.1" fill="#f8dce7"/>
+          <circle cx="0" cy="3" r="3.1" fill="#fff5f5"/><circle cx="-3" cy="0" r="3.1" fill="#f8dce7"/>
+          <circle r="1.8" fill="#e9b64d" stroke="none"/></g>`;
+      }
+    }
+    if(days>=180){
+      for(let i=0;i<Math.min(12,Math.floor(days/18));i++){
+        const p=leaves[(i*3+1)%leaves.length],x=p[0]+(i%2?5:-4),y=p[1]+8;
+        out+=`<g><path d="M${x} ${y-5}q-2 -5 3 -7" fill="none" stroke="#5b3b20" stroke-width="1.8"/>
+          <path d="M${x+1} ${y-10}q5 -5 9 -1q-4 5 -9 1" fill="#6fa94a"/>
+          <circle cx="${x}" cy="${y}" r="6.3" fill="url(#apple)" stroke="#f7a16b" stroke-width=".8"/></g>`;
+      }
+    }
+    out+=`<path d="M180 237 Q169 242 158 238 M180 237 Q192 243 204 237" fill="none" stroke="#9a6a3c" stroke-width="2" opacity=".8"/>`;
+  }
+  return out;
+}
+function tick(){
+ const s=settings(),val=s.last||(($('lastDate').value||defaultDate)+'T'+($('lastTime').value||'00:00')),start=new Date(val),now=new Date();let ms=Math.max(0,now-start),sec=Math.floor(ms/1000),days=sec/86400,whole=Math.floor(days),rem=sec%86400;
+ $('days').textContent=whole.toLocaleString('ro-RO');$('clock').textContent=`${String(Math.floor(rem/3600)).padStart(2,'0')}:${String(Math.floor(rem%3600/60)).padStart(2,'0')}:${String(rem%60).padStart(2,'0')}`;
+ const daily=Number(s.daily||$('daily').value||20),size=Number(s.size||$('size').value||20),c=days*daily;
+ $('cigs').textContent=Math.floor(c).toLocaleString('ro-RO');$('packs').textContent=fmt(c/size);$('lastLabel').textContent=start.toLocaleString('ro-RO',{dateStyle:'short',timeStyle:'short'});$('dailyLabel').textContent=daily+' țigări / zi';
+ const price=s.price!==undefined?s.price:$('price').value;$('money').textContent=price===''||price===null?'—':fmt(c/size*Number(price))+' lei';
+ const idx=stages.reduce((a,x,i)=>whole>=x.days?i:a,0),st=stages[idx],next=stages[idx+1];$('level').textContent=`Nivelul ${idx+1} · ${st.name}`;$('treeCaption').textContent=st.caption;
+ let pct=next?Math.max(0,Math.min(100,(days-st.days)/(next.days-st.days)*100)):100;$('treeProgress').style.width=pct+'%';$('nextLevel').textContent=next?`${fmt(pct)}% către etapa: ${next.name}`:'Ai ajuns la ultima etapă. Pomul tău este matur!';
+ const cdata=careData(),dates=Object.keys(cdata),points=dates.reduce((a,d)=>a+(cdata[d]||[]).length,0);$('careDays').textContent=dates.length;$('carePoints').textContent=points;$('tree').innerHTML=treeSVG(whole,points);
+ const done=cdata[today()]||[];$('water').disabled=done.includes('water');$('sun').disabled=done.includes('sun');$('waterStatus').textContent=done.includes('water')?'Udat astăzi ✓':'O dată pe zi';$('sunStatus').textContent=done.includes('sun')?'Lumină oferită ✓':'O dată pe zi';
+}
+$('water').addEventListener('click',()=>{if(careToday('water'))tick()});$('sun').addEventListener('click',()=>{if(careToday('sun'))tick()});
+const messages=['Ai trecut deja prin multe momente fără țigară. Mai lasă să treacă și următoarele 5 minute.','Inspiră lent 4 secunde, expiră 6 secunde. Repetă de cinci ori.','Bea un pahar cu apă și fă o plimbare scurtă. Schimbă rutina, nu obiectivul.','O poftă nu este un ordin. Este o senzație trecătoare.','Amintește-ți de ce ai ales să fii nefumător. Următoarea alegere contează.'];
+$('urgeBtn').addEventListener('click',()=>{$('urge').textContent=messages[Math.floor(Math.random()*messages.length)]});
+$('save').addEventListener('click',save);load();tick();setInterval(tick,1000);
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
+</script>
+</body></html>
